@@ -1,0 +1,96 @@
+# クローリング対象サイト定義
+# 優先度: high(MVP), medium(拡張)
+
+crawler:
+  # リクエスト間隔（秒）
+  request_interval: 2
+  # User-Agent
+  user_agent: "WelfareCrawler/1.0 (+https://github.com/wave3/welfare-crawler)"
+  # タイムアウト（秒）
+  timeout: 30
+
+sources:
+  # 優先度高（MVP対象）
+  - name: "厚生労働省 障害福祉"
+    priority: high
+    base_url: "https://www.mhlw.go.jp"
+    pages:
+      - path: "/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/"
+        description: "障害者福祉トップページ"
+        selectors:
+          news_list: "ul.m-listNews li, div.m-grid--news a, ul.m-listLink li a"
+          title: "a"
+          link: "a"
+          date: ".m-listNews__date, time"
+
+  - name: "WAM NET"
+    priority: high
+    base_url: "https://www.wam.go.jp"
+    pages:
+      - path: "/"
+        description: "トップページ新着情報"
+        selectors:
+          news_list: ".news-list li, .whatsnew li, ul.topicsList li"
+          title: "a"
+          link: "a"
+          date: ".date, time, span.day"
+
+  - name: "東京都福祉局"
+    priority: high
+    base_url: "https://www.fukushi.metro.tokyo.lg.jp"
+    pages:
+      - path: "/"
+        description: "トップページ新着情報"
+        selectors:
+          news_list: ".news-list li, .whatsnew li, ul.newsList li"
+          title: "a"
+          link: "a"
+          date: ".date, time"
+
+  # 優先度中（拡張対象）
+  - name: "高齢・障害・求職者雇用支援機構"
+    priority: medium
+    base_url: "https://www.jeed.go.jp"
+    pages:
+      - path: "/disability/"
+        description: "障害者雇用支援"
+        selectors:
+          news_list: ".news-list li, ul.newsList li"
+          title: "a"
+          link: "a"
+          date: ".date, time"
+
+# カテゴリ定義
+categories:
+  - name: "就労継続支援B型"
+    keywords:
+      - "B型"
+      - "工賃"
+      - "生産活動"
+      - "非雇用型"
+      - "就労継続支援B"
+
+  - name: "就労継続支援A型"
+    keywords:
+      - "A型"
+      - "雇用契約"
+      - "最低賃金"
+      - "スコア方式"
+      - "就労継続支援A"
+
+  - name: "就労移行支援"
+    keywords:
+      - "移行支援"
+      - "一般就労"
+      - "定着支援"
+      - "就職率"
+      - "就労移行"
+
+  - name: "就労全般"
+    keywords:
+      - "就労支援"
+      - "障害者雇用"
+      - "職業訓練"
+      - "ジョブコーチ"
+      - "障害福祉"
+      - "報酬改定"

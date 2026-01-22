@@ -1,0 +1,17 @@
+# Web Crawling
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# Claude API
+anthropic>=0.39.0
+
+# Google Sheets
+gspread>=6.0.0
+google-auth>=2.25.0
+
+# Configuration
+pyyaml>=6.0.0
+
+# Utilities
+python-dateutil>=2.8.0
